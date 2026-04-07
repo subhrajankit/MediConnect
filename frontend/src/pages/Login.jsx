@@ -24,7 +24,7 @@ const Login = () => {
     setSuccess('');
 
     try {
-      const response = await axios.post('http://localhost:8080/api/signin', {
+      const response = await axios.post('/api/signin', {
         email: formData.email,
         password: formData.password
       });

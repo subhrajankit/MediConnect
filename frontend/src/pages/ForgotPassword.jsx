@@ -12,7 +12,7 @@ const ForgotPassword = () => {
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/forgot-password', { email });
+      const response = await axios.post('/api/forgot-password', { email });
       setMessage('Verification code sent to your email');
       setError('');
       setStep(2);
@@ -25,7 +25,7 @@ const ForgotPassword = () => {
   const handleVerificationSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/verify-code', {
+      const response = await axios.post('/api/verify-code', {
         email,
         code: verificationCode
       });
