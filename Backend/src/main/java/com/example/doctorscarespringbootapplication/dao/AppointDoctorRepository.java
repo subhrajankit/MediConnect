@@ -48,10 +48,10 @@ public interface AppointDoctorRepository extends JpaRepository<AppointDoctor, In
     String summonthlyEarningNative(@Param("m") Date fromDate, @Param("n") Date toDate);
 
 
-    List<AppointDoctor> findAllByAppointmentDateOrderByAppointmentDateAsc(String todayDate);
+    List<AppointDoctor> findAllByAppointmentDateOrderByAppointmentDateAsc(Date todayDate);
 
     Page<AppointDoctor> findAllByAppointmentDateOrderByIdDesc(Date todayDate, Pageable pageable);
 
-    @Query(value = "SELECT sum(doctor_fee) FROM appoint_doctor where MONTH(appointment_date) = :m and YEAR(appointment_date) <= YEAR(CURRENT_DATE)", nativeQuery = true)
+    @Query(value = "SELECT sum(doctor_fee) FROM appoint_doctor where EXTRACT(MONTH FROM appointment_date) = :m and EXTRACT(YEAR FROM appointment_date) <= EXTRACT(YEAR FROM CURRENT_DATE)", nativeQuery = true)
     String sumEarnByMonthNative(@Param("m") int i);
 }

@@ -12,16 +12,16 @@ public class Prescription {
 
     @Id
     private int id;
-    @ColumnDefault("")
+    @ColumnDefault("''")
     private String symptoms;
 
-    @ColumnDefault("")
+    @ColumnDefault("''")
     private String tests;
 
-    @ColumnDefault("")
+    @ColumnDefault("''")
     private String advice;
 
-    @ColumnDefault("")
+    @ColumnDefault("''")
     private String medicines;
 
     @OneToOne
